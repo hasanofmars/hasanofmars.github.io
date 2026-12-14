@@ -8,9 +8,11 @@ export interface Props {
   category?: string;
   featured?: boolean;
   index?: number;
+  headingLevel?: 2 | 3;
 }
 
-const { title, description, techStack, liveUrl, githubUrl, category, featured, index = 0 } = Astro.props;
+const { title, description, techStack, liveUrl, githubUrl, category, featured, index = 0, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}`;
 const techs = techStack ? techStack.split(',').map(t => t.trim()) : [];
 const delay = index * 0.1;
 ---
@@ -20,7 +22,7 @@ const delay = index * 0.1;
   {category && <span class="category-badge">{category}</span>}
   <div class="card-glow"></div>
   <div class="card-content">
-    <h3 class="card-title">{title}</h3>
+    <Heading class="card-title">{title}</Heading>
     <p class="card-desc">{description}</p>
     {techs.length > 0 && (
       <div class="tech-stack">

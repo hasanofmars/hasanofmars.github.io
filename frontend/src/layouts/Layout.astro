@@ -11,6 +11,8 @@ interface Props {
   articleDate?: string;
   articleTags?: string[];
   articleSection?: string;
+  wordCount?: number;
+  profilePage?: boolean;
   noindex?: boolean;
 }
 
@@ -23,6 +25,8 @@ const {
   articleDate,
   articleTags = [],
   articleSection,
+  wordCount,
+  profilePage = false,
   noindex = false,
 } = Astro.props;
 
@@ -40,6 +44,8 @@ const personLd = {
   name: siteName,
   url: `${siteUrl}/about/`,
   jobTitle: profile.title,
+  email: profile.email,
+  image: `${siteUrl}/images/profile.jpg`,
   sameAs,
   address: {
     '@type': 'PostalAddress',
@@ -56,12 +62,8 @@ const articleLd = {
   inLanguage: 'en',
   ...(articleSection ? { articleSection } : {}),
   author: personLd,
-  publisher: {
-    '@type': 'Person',
-    name: siteName,
-    url: `${siteUrl}/about/`,
-    sameAs,
-  },
+  publisher: { '@type': 'Person', '@id': `${siteUrl}/about/#person` },
+  ...(wordCount ? { wordCount } : {}),
   datePublished: articleDate,
   dateModified: articleDate,
   mainEntityOfPage: {
@@ -95,9 +97,22 @@ const websiteLd = {
   inLanguage: 'en',
   description: 'Full Stack Developer & Cybersecurity Expert portfolio — secure web applications, Linux, and penetration testing.',
   author: personLd,
+  publisher: { '@type': 'Person', '@id': `${siteUrl}/about/#person` },
 };
 
-const jsonLdList = ogType === 'article' ? [articleLd, breadcrumbLd] : [websiteLd];
+const profilePageLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: pageUrl,
+  inLanguage: 'en',
+  mainEntity: personLd,
+};
+
+const jsonLdList = ogType === 'article'
+  ? [articleLd, breadcrumbLd]
+  : profilePage
+    ? [profilePageLd]
+    : [websiteLd];
 ---
 
 <!DOCTYPE html>
@@ -141,7 +156,7 @@ const jsonLdList = ogType === 'article' ? [articleLd, breadcrumbLd] : [websiteLd
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
     <!-- RSS -->
     <link rel="alternate" type="application/rss+xml" title="M Hasan Blog" href="/rss.xml" />
@@ -150,7 +165,10 @@ const jsonLdList = ogType === 'article' ? [articleLd, breadcrumbLd] : [websiteLd
     {jsonLdList.map(ld => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
   </head>
   <body>
-    <div class="grid-bg"></div>
-    <slot />
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="grid-bg" aria-hidden="true"></div>
+    <main id="main">
+      <slot />
+    </main>
   </body>
 </html>

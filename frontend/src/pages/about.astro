@@ -9,8 +9,9 @@ import profile from '../data/profile.json';
 
 <Layout
   title="About"
-  description="Learn about M Hasan — Full Stack Developer and Cybersecurity Expert with 5+ years of experience in secure web development, penetration testing, and digital forensics."
+  description="Learn about M Hasan — Full Stack Developer and Cybersecurity Expert specializing in secure web development, penetration testing, and digital forensics."
   canonical="https://hasanofmars.github.io/about/"
+  profilePage={true}
 >
   <Navbar />
 
@@ -28,7 +29,7 @@ import profile from '../data/profile.json';
         <div class="bio-image-wrapper">
           <div class="bio-image-placeholder">
             <div class="avatar-frame">
-              <img src={profile.avatar_url} alt="M Hasan - Full Stack Developer and Cybersecurity Expert" class="avatar-img" width="200" height="200" />
+              <img src={profile.avatar_url} alt="M Hasan - Full Stack Developer and Cybersecurity Expert" class="avatar-img" width="200" height="200" decoding="async" />
               <div class="avatar-ring"></div>
             </div>
           </div>

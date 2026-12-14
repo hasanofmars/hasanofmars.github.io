@@ -1,0 +1,30 @@
+# M Hasan
+
+> Full Stack Developer & Cybersecurity Expert based in Dhaka, Bangladesh. Building secure, scalable web applications and protecting digital infrastructure. This site is a portfolio and technical blog covering Linux, cybersecurity, penetration testing, and secure development.
+
+M Hasan publishes in-depth, hands-on articles on Linux system administration, networking, and offensive/defensive security. Key topics include Fedora and Linux post-install setup, firewall configuration (firewalld/nftables), SSH hardening, Linux permissions, privilege escalation, digital forensics, WSL2 penetration-testing labs on Windows 11, and a repeatable methodology for reverse engineering unfamiliar projects.
+
+## Pages
+
+- [Home](https://hasanofmars.github.io/): Portfolio overview, featured projects, skills, and services.
+- [About](https://hasanofmars.github.io/about/): Bio, technical skills, and background.
+- [Projects](https://hasanofmars.github.io/projects/): Security tools, web applications, and open-source work.
+- [Blog](https://hasanofmars.github.io/blog/): All articles on Linux and cybersecurity.
+- [Contact](https://hasanofmars.github.io/contact/): Contact details and social links.
+
+## Articles
+
+- [Things to Do After Installing Fedora 45](https://hasanofmars.github.io/blog/things-to-do-after-installing-fedora-45/): Post-install checklist — updates, RPM Fusion codecs, Flathub, Btrfs snapshots, backups, and security verification.
+- [Reverse Engineering Any Project](https://hasanofmars.github.io/blog/reverse-engineer-any-project/): A practical black-box-to-blueprint methodology for unfamiliar codebases and binaries.
+- [Windows 11 WSL Hacking Setup](https://hasanofmars.github.io/blog/wsl-hacking-setup-windows-11/): Build a complete WSL2/Kali penetration-testing lab on Windows 11.
+- [The Complete Guide to Learning Linux](https://hasanofmars.github.io/blog/complete-guide-to-learning-linux/): From first terminal command to system administration and shell scripting.
+- [Linux Permissions Deep Dive](https://hasanofmars.github.io/blog/linux-permissions-deep-dive/): UNIX permissions, ACLs, umask, SUID/SGID, and sticky bit explained.
+- [iptables & nftables Firewall Guide](https://hasanofmars.github.io/blog/iptables-nftables-firewall-guide/): Packet filtering with iptables and nftables on Linux.
+- [Linux Privilege Escalation](https://hasanofmars.github.io/blog/privilege-escalation-linux/): How privilege escalation works and how to defend against it.
+- [Hardening Your SSH Server](https://hasanofmars.github.io/blog/hardening-ssh-server/): Key-only auth, no root login, fail2ban, and a hardened sshd_config.
+- [Linux Forensics Introduction](https://hasanofmars.github.io/blog/linux-forensics-introduction/): Live acquisition, order of volatility, and timeline analysis.
+
+## Machine-readable
+
+- [Sitemap](https://hasanofmars.github.io/sitemap-index.xml)
+- [RSS feed](https://hasanofmars.github.io/rss.xml)

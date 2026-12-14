@@ -1,11 +1,11 @@
-<nav class="navbar" id="navbar">
+<nav class="navbar" id="navbar" aria-label="Main navigation">
   <div class="nav-container container">
     <a href="/" class="nav-logo">
       <span class="logo-bracket">&lt;</span>
       <span class="logo-name">M Hasan</span>
       <span class="logo-bracket">/&gt;</span>
     </a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
     <ul class="nav-links" id="navLinks">
@@ -77,15 +77,6 @@
   .nav-link:hover {
     color: var(--accent-green);
     background: rgba(0, 255, 65, 0.05);
-  }
-
-  .nav-dashboard {
-    border: 1px solid var(--border-color);
-    margin-left: 8px;
-  }
-
-  .nav-dashboard:hover {
-    border-color: var(--accent-green);
   }
 
   .nav-toggle {
@@ -183,13 +174,15 @@
   const links = document.getElementById('navLinks');
 
   toggle.addEventListener('click', () => {
-    links.classList.toggle('active');
+    const isOpen = links.classList.toggle('active');
+    toggle.setAttribute('aria-expanded', String(isOpen));
   });
 
   // Close menu on link click
   document.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', () => {
       links.classList.remove('active');
+      toggle.setAttribute('aria-expanded', 'false');
     });
   });
 
@@ -205,5 +198,5 @@
       navbar.style.background = 'rgba(10, 14, 23, 0.9)';
     }
     lastScroll = currentScroll;
-  });
+  }, { passive: true });
 </script>

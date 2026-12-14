@@ -28,6 +28,8 @@ const relatedPosts = posts
   .slice(0, 2);
 
 const canonicalUrl = `https://hasanofmars.github.io/blog/${post.slug}/`;
+
+const wordCount = post.content.replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length;
 ---
 
 <Layout
@@ -39,18 +41,29 @@ const canonicalUrl = `https://hasanofmars.github.io/blog/${post.slug}/`;
   articleDate={post.date}
   articleTags={post.tags}
   articleSection={post.category}
+  wordCount={wordCount}
 >
   <Navbar />
 
-  <article class="blog-post" itemscope itemtype="https://schema.org/Article">
+  <article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
     <header class="post-header">
       <div class="container">
         <a href="/blog/" class="post-back">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
           Back to Blog
         </a>
+        <nav class="post-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="/blog/">Blog</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <span class="breadcrumb-current" aria-current="page">{post.title}</span>
+        </nav>
         <div class="post-meta">
           <span class="post-category" itemprop="articleSection">{post.category}</span>
+          <span class="post-dot">·</span>
+          <span class="post-author">by <a href="/about/" rel="author">M Hasan</a></span>
+          <span class="post-dot">·</span>
           <time class="post-date" datetime={post.date} itemprop="datePublished">{formattedDate}</time>
           <span class="post-dot">·</span>
           <span class="post-reading-time">{post.readingTime}</span>
@@ -132,6 +145,48 @@ const canonicalUrl = `https://hasanofmars.github.io/blog/${post.slug}/`;
   }
 
   .post-back:hover {
+    color: var(--accent-green);
+  }
+
+  .post-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .post-breadcrumb a {
+    color: var(--text-secondary);
+  }
+
+  .post-breadcrumb a:hover {
+    color: var(--accent-green);
+  }
+
+  .breadcrumb-current {
+    color: var(--accent-green);
+    max-width: 560px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .post-author {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .post-author a {
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  .post-author a:hover {
     color: var(--accent-green);
   }
 

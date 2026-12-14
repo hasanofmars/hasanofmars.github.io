@@ -9,9 +9,11 @@ export interface Props {
   slug: string;
   featured?: boolean;
   index?: number;
+  headingLevel?: 2 | 3;
 }
 
-const { title, excerpt, date, category, tags, readingTime, slug, featured = false, index = 0 } = Astro.props;
+const { title, excerpt, date, category, tags, readingTime, slug, featured = false, index = 0, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}`;
 const delay = index * 0.1;
 
 const formattedDate = new Date(date).toLocaleDateString('en-US', {
@@ -29,7 +31,7 @@ const formattedDate = new Date(date).toLocaleDateString('en-US', {
       <span class="blog-card-dot">·</span>
       <span class="blog-card-reading-time">{readingTime}</span>
     </div>
-    <h3 class="blog-card-title">{title}</h3>
+    <Heading class="blog-card-title">{title}</Heading>
     <p class="blog-card-excerpt">{excerpt}</p>
     <div class="blog-card-tags">
       {tags.map(tag => <span class="blog-card-tag">{tag}</span>)}

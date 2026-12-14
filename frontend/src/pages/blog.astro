@@ -43,6 +43,7 @@ const categories = ['All', ...new Set(posts.map(p => p.category))];
               slug={post.slug}
               featured={post.featured}
               index={i}
+              headingLevel={2}
             />
           </div>
         ))}
