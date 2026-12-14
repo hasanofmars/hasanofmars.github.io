@@ -111,36 +111,6 @@ import profile from '../data/profile.json';
     </div>
   </section>
 
-  <!-- Certifications -->
-  <section class="section cert-section">
-    <div class="container">
-      <h2 class="section-title">Certifications & <span class="gradient-text">Achievements</span></h2>
-      <p class="section-subtitle">Professional credentials and notable accomplishments</p>
-      <div class="cert-grid">
-        <div class="cert-card">
-          <div class="cert-badge">CEH</div>
-          <h3>Certified Ethical Hacker</h3>
-          <p>EC-Council</p>
-        </div>
-        <div class="cert-card">
-          <div class="cert-badge">OSCP</div>
-          <h3>Offensive Security Certified</h3>
-          <p>Offensive Security</p>
-        </div>
-        <div class="cert-card">
-          <div class="cert-badge">CISSP</div>
-          <h3>Certified Information Systems Security</h3>
-          <p>ISC²</p>
-        </div>
-        <div class="cert-card">
-          <div class="cert-badge">AWS</div>
-          <h3>AWS Certified Security</h3>
-          <p>Amazon Web Services</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <Footer />
 </Layout>
 
@@ -320,49 +290,6 @@ import profile from '../data/profile.json';
     color: var(--accent-green);
   }
 
-  /* ===== Certifications ===== */
-  .cert-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-  }
-
-  .cert-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    padding: 28px;
-    text-align: center;
-    transition: var(--transition);
-  }
-
-  .cert-card:hover {
-    border-color: var(--accent-cyan);
-    transform: translateY(-3px);
-  }
-
-  .cert-badge {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--bg-primary);
-    background: var(--gradient-main);
-    padding: 4px 14px;
-    border-radius: 4px;
-    margin-bottom: 16px;
-  }
-
-  .cert-card h3 {
-    font-size: 1rem;
-    margin-bottom: 8px;
-  }
-
-  .cert-card p {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-  }
-
   @media (max-width: 1024px) {
     .bio-grid { gap: 40px; }
     .page-header { padding: 140px 0 50px; }
@@ -397,10 +324,6 @@ import profile from '../data/profile.json';
     }
     .page-header {
       padding: 120px 0 40px;
-    }
-    .cert-grid {
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
     }
   }
 
@@ -443,16 +366,6 @@ import profile from '../data/profile.json';
     }
     .skills-col {
       padding: 14px;
-    }
-    .cert-grid {
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    .cert-card {
-      padding: 20px;
-    }
-    .cert-card h3 {
-      font-size: 0.9rem;
     }
   }
 </style>
