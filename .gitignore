@@ -10,4 +10,5 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
-# Astro cache.astro/
+# Astro cache
+frontend/.astro/
