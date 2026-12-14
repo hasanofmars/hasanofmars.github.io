@@ -3,12 +3,16 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import BlogCard from '../components/BlogCard.astro';
 import SkillBar from '../components/SkillBar.astro';
 import homepage from '../data/homepage.json';
 import projects from '../data/projects.json';
 import skills from '../data/skills.json';
 import services from '../data/services.json';
 import profile from '../data/profile.json';
+import posts from '../data/blog.json';
+
+const latestPosts = posts.slice(0, 3);
 
 const featuredProjects = projects.filter(p => p.featured);
 const homepageSkills = skills.filter(s => s.category === 'Frontend' || s.category === 'Backend');
@@ -26,7 +30,7 @@ function getIconSvg(icon) {
 ---
 
 <Layout
-  title="Home"
+  title="M Hasan — Full Stack Developer & Cybersecurity Expert"
   description="M Hasan - Full Stack Developer & Cybersecurity Expert. Building secure, scalable web applications and protecting digital infrastructure in Dhaka, Bangladesh."
   canonical="https://hasanofmars.github.io/"
 >
@@ -151,6 +155,32 @@ function getIconSvg(icon) {
             <p class="service-desc">{service.description}</p>
           </article>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Articles -->
+  <section class="section blog-preview-section">
+    <div class="container">
+      <h2 class="section-title">Latest <span class="gradient-text">Articles</span></h2>
+      <p class="section-subtitle">Linux, cybersecurity, and secure development — straight from the blog</p>
+      <div class="home-blog-grid">
+        {latestPosts.map((post, i) => (
+          <BlogCard
+            title={post.title}
+            excerpt={post.excerpt}
+            date={post.date}
+            category={post.category}
+            tags={post.tags}
+            readingTime={post.readingTime}
+            slug={post.slug}
+            featured={post.featured}
+            index={i}
+          />
+        ))}
+      </div>
+      <div class="text-center" style="text-align:center;margin-top:40px;">
+        <a href="/blog/" class="btn btn-outline">View All Articles →</a>
       </div>
     </div>
   </section>
@@ -391,6 +421,20 @@ function getIconSvg(icon) {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
     gap: 24px;
+  }
+
+  .home-blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+    text-align: left;
+  }
+
+  @media (max-width: 768px) {
+    .home-blog-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   .featured-card {

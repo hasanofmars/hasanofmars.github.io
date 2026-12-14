@@ -2,7 +2,7 @@
   {
     "slug": "things-to-do-after-installing-fedora-45",
     "title": "Things to Do After Installing Fedora 45: The Essential Post-Install Checklist",
-    "excerpt": "Just installed Fedora 45? Update the system, enable RPM Fusion for codecs and drivers, add Flathub, set up Btrfs snapshots and backups, and verify your security defaults — in the right order.",
+    "excerpt": "Just installed Fedora 45? Update everything, enable RPM Fusion for codecs and drivers, add Flathub, set up snapshots and backups, and verify security defaults.",
     "date": "2026-12-14",
     "category": "Linux",
     "tags": [
@@ -19,7 +19,7 @@
   {
     "slug": "reverse-engineer-any-project",
     "title": "Reverse Engineering Any Project: A Practical Methodology From Black Box to Blueprint",
-    "excerpt": "A repeatable, tool-agnostic workflow for understanding unfamiliar codebases and binaries — from first contact and stack fingerprinting to static analysis, dynamic tracing, and documented reconstruction.",
+    "excerpt": "A repeatable, tool-agnostic workflow for understanding unfamiliar codebases and binaries, from fingerprinting to static analysis and dynamic tracing.",
     "date": "2026-10-23",
     "category": "Reverse Engineering",
     "tags": [

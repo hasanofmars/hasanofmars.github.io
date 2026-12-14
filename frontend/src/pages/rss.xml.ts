@@ -12,6 +12,7 @@ export function GET(context: APIContext) {
       pubDate: new Date(post.date),
       description: post.excerpt,
       link: `/blog/${post.slug}/`,
+      categories: post.tags,
     })),
     customData: '<language>en-us</language>',
   });

@@ -22,7 +22,7 @@ const formattedDate = new Date(date).toLocaleDateString('en-US', {
 ---
 
 <article class={`blog-card ${featured ? 'blog-card--featured' : ''}`} style={`animation-delay: ${delay}s`}>
-  <a href={`/blog/${slug}`} class="blog-card-link">
+  <a href={`/blog/${slug}/`} class="blog-card-link">
     <div class="blog-card-meta">
       <span class="blog-card-category">{category}</span>
       <span class="blog-card-date">{formattedDate}</span>

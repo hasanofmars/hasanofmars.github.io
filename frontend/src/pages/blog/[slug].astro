@@ -35,8 +35,10 @@ const canonicalUrl = `https://hasanofmars.github.io/blog/${post.slug}/`;
   description={post.excerpt}
   canonical={canonicalUrl}
   ogType="article"
+  ogImage={`/images/og/${post.slug}.jpg`}
   articleDate={post.date}
   articleTags={post.tags}
+  articleSection={post.category}
 >
   <Navbar />
 
